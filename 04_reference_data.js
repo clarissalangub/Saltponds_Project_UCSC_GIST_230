@@ -1,13 +1,3 @@
-/**** 04_reference_data.js *****************************************************
- * Step 5: reference datasets.
- *   a) NAIP mosaics (for digitizing training / validation points)
- *   b) USGS 3DEP 1 m DEM (pond elevation, Hypothesis 2)
- *   c) Sentinel-2 summer composites (10 m resolution check)
- *
- * NAIP at 1 m over the full AOI is large (several GB per year). Export only
- * the years you need, or digitize directly in GEE with the geometry tools
- * and export the points instead (section d).
- ******************************************************************************/
 
 var C = require('users/clarissajoanlangub/saltponds:01_V2');
 var CONFIG = C.CONFIG;
@@ -64,9 +54,6 @@ Export.image.toDrive({
   maxPixels: 1e12
 });
 
-// Note: LiDAR over open water / wet mud is unreliable. Use the pre-breach or
-// low-tide-flown tiles, and check dates in the 3DEP tile metadata.
-
 // ---- c) Sentinel-2 summer composites ---------------------------------------
 var S2_YEARS = [2018, 2020, 2022, 2024];
 
@@ -102,19 +89,3 @@ S2_YEARS.forEach(function (y) {
     maxPixels: 1e12
   });
 });
-
-// ---- d) Training / validation points digitized in GEE ---------------------
-// In the Code Editor, use the geometry tools to make four FeatureCollection
-// imports named water, mudflat, marsh, upland, then set each one's property
-// 'class' (0 water, 1 mudflat, 2 marsh, 3 upland) in the import settings.
-// Uncomment once they exist:
-//
-// var points = water.merge(mudflat).merge(marsh).merge(upland)
-//   .randomColumn('rand', 42)
-//   .map(function (f) { return f.set('split', ee.Number(f.get('rand')).lt(0.7)); });
-// Export.table.toDrive({
-//   collection: points,
-//   description: 'training_points',
-//   folder: CONFIG.EXPORT_FOLDER,
-//   fileFormat: 'SHP'
-// });
