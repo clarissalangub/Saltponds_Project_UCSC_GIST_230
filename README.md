@@ -2,7 +2,7 @@
 
 Code for a Landsat time-series assessment of vegetation recovery in five breached former salt ponds (A6, A17, A19, A20, A21) in the Alviso pond complex, South San Francisco Bay, 2004–2025.
 
-Author: Clar (UC Santa Cruz, M.A. GISTAR). Remote sensing course final project, Track A research paper, December 2026.
+Author: Clarissa Langub (UC Santa Cruz, M.A. GISTAR). Remote sensing course final project, Track A research paper, December 2026.
 
 ## What the workflow does
 
