@@ -15,31 +15,33 @@ GEE replaced ArcGIS Pro for data access and digitizing, with instructor approval
 
 ## Repository layout
 
+All files are in the top level of the repository:
+
 ```
-gee/        Google Earth Engine scripts (JavaScript, run in the Code Editor)
-R/          R scripts (run from the project folder)
-data/       Input data (see data/README.md; large rasters are not stored here)
-output/     Created by the R scripts
+*.js                          Google Earth Engine scripts (JavaScript, run in the Code Editor)
+*.R                           R scripts (run from a project folder; see Data below)
+ponds.*                       Pond boundaries (shapefile; fields pond_id, breach_yr)
+training_points_<year>.*      Training/validation points for 2009, 2010, 2016, 2022 (fields class, year)
 ```
 
 ## Scripts, in run order
 
 | Step | Script | Platform | Purpose |
 | --- | --- | --- | --- |
-| – | `gee/00_common.js` | GEE | Shared settings, Landsat scaling, cloud masking, NDVI and MNDWI. Loaded by the other GEE scripts with `require()`; not run on its own |
-| 1 | `gee/01_scene_inventory.js` | GEE | Lists summer Landsat scenes with overpass time and clear-pixel %; exports `scene_inventory.csv` |
-| 2 | `R/02_tide_screen.R` | R | Adds NOAA tide height to each scene; writes `selected_scenes.csv` and a paste-ready scene list |
-| 3 | `gee/03_export_scenes.js` | GEE | Exports the 34 selected scenes and composites for 2003, 2013, 2015 |
-| 4 | `gee/04_reference_data.js` | GEE | Exports the 3DEP DEM (and optional NAIP and Sentinel-2) |
-| 5 | `gee/04b_training_points.js` | GEE | Digitize training/validation points on NAIP, one year at a time (2009, 2010, 2016, 2022) |
-| 6 | `gee/04c_ponds.js` | GEE | Digitize the five pond boundaries and export them with breach years |
-| 7 | `R/05_classify.R` | R | Random forest classification of every image; accuracy assessment |
-| 8 | `R/06_recovery_curves.R` | R | Marsh cover per pond per year, logistic recovery curves, elevation analysis |
-| 9 | `R/07_figures.R` | R | Study-area map and classified-map figures |
+| – | `00_common.js` | GEE | Shared settings, Landsat scaling, cloud masking, NDVI and MNDWI. Loaded by the other GEE scripts with `require()`; not run on its own |
+| 1 | `01_scene_inventory.js` | GEE | Lists summer Landsat scenes with overpass time and clear-pixel %; exports `scene_inventory.csv` |
+| 2 | `02_tide_screen.R` | R | Adds NOAA tide height to each scene; writes `selected_scenes.csv` and a paste-ready scene list |
+| 3 | `03_export_scenes.js` | GEE | Exports the 34 selected scenes and composites for 2003, 2013, 2015 |
+| 4 | `04_reference_data.js` | GEE | Exports the 3DEP DEM (and optional NAIP and Sentinel-2) |
+| 5 | `04b_training_points.js` | GEE | Digitize training/validation points on NAIP, one year at a time (2009, 2010, 2016, 2022) |
+| 6 | `04c_ponds.js` | GEE | Digitize the five pond boundaries and export them with breach years |
+| 7 | `05_classify.R` | R | Random forest classification of every image; accuracy assessment |
+| 8 | `06_recovery_curves.R` | R | Marsh cover per pond per year, logistic recovery curves, elevation analysis |
+| 9 | `07_figures.R` | R | Study-area map and classified-map figures |
 
 ## How to run
 
-**GEE.** Copy each file in `gee/` into a Code Editor repository as a script with the same name (no `.js`). The `require()` line in each script points to `users/clarissajoanlangub/saltponds:00_common`; change it to your own repository path. Exports go to the Google Drive folder `saltpond_gee`, and each must be started from the **Tasks** tab. Training points and pond outlines are drawn as Geometry Imports, so they are not part of the code; the exported shapefiles are in `data/vector/`.
+**GEE.** Copy each file in `` into a Code Editor repository as a script with the same name (no `.js`). In the author's GEE repository, `00_common.js` is saved as `01_V2`, so the `require()` line in each script points to `users/clarissajoanlangub/saltponds:01_V2`. Change it to your own repository path and script name. The original GEE scripts can be opened at https://code.earthengine.google.com/?accept_repo=users/clarissajoanlangub/saltponds. Exports go to the Google Drive folder `saltpond_gee`, and each must be started from the **Tasks** tab. Training points and pond outlines are drawn as Geometry Imports, so they are not part of the code; the exported shapefiles are included in this repository.
 
 **R.** Requires R ≥ 4.2 and the packages `terra`, `sf`, `randomForest`, and `ggplot2`:
 
@@ -47,7 +49,19 @@ output/     Created by the R scripts
 install.packages(c("terra", "sf", "randomForest", "ggplot2"))
 ```
 
-Put the scripts in a project folder with the `data/` layout described in `data/README.md`, set the working directory to that folder, and run the scripts in order with `source()`.
+## Data
+
+The R scripts expect this layout inside a project folder:
+
+```
+data/scenes/      scene_*.tif and composite_*.tif   (exported by 03_export_scenes.js)
+data/reference/   dem_3dep_5m.tif                   (exported by 04_reference_data.js)
+data/vector/      ponds.* and training_points_<year>.*   (included in this repository)
+```
+
+The Landsat GeoTIFFs and the DEM are too large for GitHub; re-create them by running the GEE scripts. Class codes: 0 = open water, 1 = mudflat, 2 = vegetated marsh, 3 = levee/upland.
+
+Set the working directory to the project folder and run the R scripts in order with `source()`.
 
 ## Key settings
 
@@ -68,3 +82,4 @@ Put the scripts in a project folder with the `data/` layout described in `data/R
 - USGS 3D Elevation Program DEM, via GEE: `USGS/3DEP/1m`, `USGS/3DEP/10m`
 - NOAA CO-OPS tide predictions, station 9414575 (Coyote Creek, CA), via the CO-OPS API
 - Pond breach dates: South Bay Salt Pond Restoration Project; Valoppi (2018), USGS Open-File Report 2018–1039
+
