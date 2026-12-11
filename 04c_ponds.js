@@ -72,36 +72,10 @@ var A17 = /* color: #9999ff */ee.FeatureCollection(
             {
               "system:index": "0"
             })]);
-/***** End of imports. If edited, may not auto-convert in the playground. *****/
-/**** 04c_ponds.js *************************************************************
- * Digitize study-pond polygons in GEE and export them as ponds.shp
- * (fields: pond_id, breach_yr) for 06_recovery_curves.R.
- *
- * HOW TO USE
- *   1. Run once to load the NAIP background.
- *   2. For each pond: Geometry Imports -> "+ new layer". Gear icon:
- *        name   = the pond ID, e.g. A19   (letters/numbers only, start with a
- *                 letter, no spaces or dashes)
- *        Import as: Geometry
- *      Select the polygon tool (the shape icon next to the line tool) and
- *      click around the INSIDE edge of the pond's levee. Close the shape by
- *      clicking the first vertex again.
- *   3. Add one line per pond to the PONDS list below: id, its layer, breach year.
- *   4. Run. Check the outlines and the table in the Console, then start the
- *      'ponds' task in the Tasks tab.
- *
- * OUTPUT: Drive/saltpond_gee/ponds.shp -> put in data/vector/
- ******************************************************************************/
 
 var C = require('users/clarissajoanlangub/saltponds:01_V2');
 var CONFIG = C.CONFIG;
 
-// ---- One entry per pond -------------------------------------------------------
-// id:        text written to pond_id (match the layer name for clarity)
-// geom:      the Geometry Import layer for that pond (no quotes)
-// breach_yr: year breached, from South Bay Salt Pond Restoration Project
-//            records (replace null). Unbreached comparison pond: use 2030.
-// Uncomment / add lines as you draw each pond.
 var PONDS = [
   {id: 'A19', geom: A19, breach_yr: 2006},
   {id: 'A20', geom: A20, breach_yr: 2006},
