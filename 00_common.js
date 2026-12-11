@@ -1,15 +1,5 @@
 /**** 00_common.js — shared settings and functions ****************************
- * Salt Pond Marsh Recovery — Google Earth Engine workflow
- *
- * HOW TO USE
- *   Save this file in your GEE Code Editor repo as "00_common", then load it
- *   from the other scripts with:
- *     var C = require('users/<YOUR_USERNAME>/<YOUR_REPO>:00_common');
- *   (Or paste this whole block above the code in each script.)
- *
- * Everything that might change between runs lives in CONFIG, so record any
- * edit here in the Workflow Log "Run log" table.
- ******************************************************************************/
+
 
 var CONFIG = {
   // Study area. Rough box over the Alviso, Eden Landing and Ravenswood
