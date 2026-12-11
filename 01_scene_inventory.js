@@ -1,12 +1,3 @@
-/**** 01_scene_inventory.js ****************************************************
- * Step 2 of the workflow: list every candidate summer Landsat scene over the
- * study area, 2003–2025, with acquisition time and AOI clear-pixel %.
- *
- * OUTPUT: Drive/saltpond_gee/scene_inventory.csv
- *   columns: scene_id, sensor, date, time_utc, cloud_cover, aoi_clear_pct,
- *            wrs_path, wrs_row
- * NEXT: run 02_tide_screen.R on this CSV to keep low-tide scenes.
- ******************************************************************************/
 
 var C = require('users/clarissajoanlangub/saltponds:01_V2');
 var CONFIG = C.CONFIG;
