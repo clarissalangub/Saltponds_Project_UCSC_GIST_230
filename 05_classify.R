@@ -1,22 +1,4 @@
-# 05_classify.R ----------------------------------------------------------------
-# Steps 9–10: train a random forest on digitized points, assess accuracy, and
-# classify every exported Landsat scene / composite into 4 classes:
-#   0 = open water, 1 = mudflat, 2 = vegetated marsh, 3 = levee/upland
-#
-# INPUTS (relative to the project folder = working directory)
-#   data/scenes/scene_*.tif, data/scenes/composite_*.tif   (from 03_export_scenes.js)
-#   data/vector/training_points*.shp  fields: class (0-3), year (e.g. 2016)
-#     One file (ArcGIS Pro) or one per year (training_points_<YEAR>.shp from
-#     04b_training_points.js) - every matching file is read and combined.
-# OUTPUTS
-#   output/training_samples.csv        band values at every point
-#   output/accuracy_confusion.csv      confusion matrix (validation set)
-#   output/accuracy_by_class.csv       producer's / user's accuracy per class
-#   output/rf_model.rds                saved model
-#   output/classified/class_<name>.tif one classified map per scene
-# ------------------------------------------------------------------------------
 
-# install.packages(c("terra", "sf", "randomForest"))   # first time only
 library(terra)
 library(sf)
 library(randomForest)
