@@ -1,15 +1,3 @@
-/**** 03_export_scenes.js ******************************************************
- * Step 4: export the scenes chosen by 02_tide_screen.R, plus an annual summer
- * median composite as a fallback for years with no usable low-tide scene.
- *
- * INPUT: paste the 'scene_id' values from selected_scenes.csv into SELECTED
- *        (Landsat product IDs, e.g. 'LT05_L2SP_044034_20060715_20200901_02_T1').
- * OUTPUT (Drive/saltpond_gee/):
- *   scene_<sensor>_<pathrow>_<date>.tif   bands: blue green red nir swir1 swir2 NDVI MNDWI
- *   composite_<year>.tif    same bands, summer median
- * Exports are Float32, UTM 10N, 30 m, clipped to the AOI. Masked pixels are
- * written as NoData (-9999).
- ******************************************************************************/
 
 var C = require('users/clarissajoanlangub/saltponds:01_V2');
 var CONFIG = C.CONFIG;
@@ -106,6 +94,3 @@ if (EXPORT_COMPOSITES) {
 var last = l57.filter(ee.Filter.calendarRange(CONFIG.END_YEAR, CONFIG.END_YEAR, 'year')).median();
 Map.addLayer(last, C.VIS.falseColor, 'Composite ' + CONFIG.END_YEAR);
 Map.addLayer(last.select('NDVI'), C.VIS.ndvi, 'NDVI ' + CONFIG.END_YEAR, false);
-
-// Run all queued tasks from the Tasks tab (top right). Tip: the "Run all"
-// button lives in browser extensions such as "GEE Batch Task Runner".
