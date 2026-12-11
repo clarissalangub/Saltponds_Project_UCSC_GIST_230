@@ -1,20 +1,4 @@
-# 06_recovery_curves.R ---------------------------------------------------------
-# Steps 11–13: marsh % per pond per year, logistic recovery curves, and the
-# elevation test for Hypothesis 2.
-#
-# INPUTS
-#   output/classified/class_*.tif          (from 05_classify.R)
-#   data/vector/ponds.shp                  fields: pond_id, breach_yr
-#   data/reference/dem_3dep_5m.tif         (from 04_reference_data.js)
-# OUTPUTS
-#   output/marsh_by_scene.csv              one row per pond x scene
-#   output/marsh_by_year.csv               one row per pond x year
-#   output/recovery_parameters.csv         K, r, t0, lag per pond
-#   output/fig_recovery_curves.png
-#   output/fig_elevation_vs_lag.png
-# ------------------------------------------------------------------------------
 
-# install.packages(c("terra", "sf", "ggplot2"))   # first time only
 library(terra)
 library(sf)
 library(ggplot2)
@@ -26,19 +10,12 @@ OUT_DIR     <- "output"
 MARSH_CLASS <- 2
 MIN_VALID   <- 0.7   # skip pond-scene pairs with < 70% of pixels unmasked
 
-# Scenes to leave out entirely (file names in output/classified), with reasons:
-#   2003 composite  - misclassifies pre-breach salt ponds as marsh
-#   2012 Landsat 7  - SLC-off striping leaves partial, uneven pond coverage
-#   2013, 2015 composites - summer medians mix tide stages (no low-tide scene)
 EXCLUDE_SCENES <- c("class_composite_2003.tif",
                     "class_composite_2013.tif",
                     "class_composite_2015.tif",
                     "class_scene_LE07_044034_20120608.tif",
                     "class_scene_LE07_044034_20120624.tif")
 
-# Fit curves from this many years since breach onward. 0 = post-breach only.
-# Pre-breach years are still saved and plotted, just not used in the fit,
-# because the classifier is unreliable on active salt ponds.
 FIT_FROM_T <- 0
 
 # ---- 1. Ponds ------------------------------------------------------------------
@@ -88,11 +65,6 @@ by_year$t <- by_year$year - by_year$breach_yr          # years since breach
 by_year <- by_year[order(by_year$pond_id, by_year$year), ]
 write.csv(by_year, file.path(OUT_DIR, "marsh_by_year.csv"), row.names = FALSE)
 
-# ---- 3. Logistic recovery curve per pond ---------------------------------------
-#   marsh_pct(t) = K / (1 + exp(-r * (t - t0)))
-#   K  = plateau (max marsh %), r = colonization rate (per year),
-#   t0 = years since breach to reach half of K,
-#   lag = t0 - 2/r = where the curve's steepest tangent crosses 0%
 fit_one <- function(d) {
   d <- d[d$t >= FIT_FROM_T, ]                           # post-breach years only (default)
   if (nrow(d) < 5 || max(d$marsh_pct) < 5) return(NULL) # too little data or no recovery
