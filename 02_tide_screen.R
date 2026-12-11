@@ -1,16 +1,3 @@
-# 02_tide_screen.R -------------------------------------------------------------
-# Step 3: attach tide stage to each candidate Landsat scene and pick the best
-# low-tide scene(s) per year.
-#
-# INPUT : scene_inventory.csv  (from 01_scene_inventory.js, via Google Drive)
-# OUTPUT: scene_inventory_tides.csv  (all scenes + tide_m_mllw)
-#         selected_scenes.csv        (scenes to paste into 03_export_scenes.js)
-#
-# Tide source: NOAA CO-OPS API, astronomical predictions (hourly, MLLW, metres)
-# at station 9414575 Coyote Creek, Alviso Slough. Predictions are used instead
-# of observations because the observed record at this gauge has gaps;
-# swap PRODUCT to "hourly_height" to use verified observations where they exist.
-# ------------------------------------------------------------------------------
 
 # ---- Settings ----------------------------------------------------------------
 INVENTORY_CSV   <- "scene_inventory.csv"
