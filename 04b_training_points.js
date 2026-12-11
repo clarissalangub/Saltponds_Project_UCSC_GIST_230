@@ -1241,29 +1241,6 @@ var water_2010 =
             {
               "system:index": "14"
             })]);
-/***** End of imports. If edited, may not auto-convert in the playground. *****/
-/**** 04b_training_points.js ***************************************************
- * Digitize training / validation points in GEE, one NAIP year at a time.
- *
- * HOW TO USE (repeat for each NAIP year you label)
- *   1. Set YEAR below to a NAIP year that also has an exported Landsat scene.
- *   2. Click Run. The map shows NAIP for YEAR and the Landsat summer
- *      composite for YEAR (false color).
- *   3. In the map's top-left, hover "Geometry Imports" -> "+ new layer" four
- *      times, and make four POINT layers named exactly:
- *        water   mudflat   marsh   upland
- *      For each: click the gear icon -> "Import as: FeatureCollection".
- *      (No properties needed — this script adds class and year.)
- *   4. Select a layer, then click on the map to drop points of that class.
- *   5. Click Run again, then start the training_points_<YEAR> task in Tasks.
- *   6. Before the next year: rename the four layers (gear icon -> name), e.g.
- *      water_2010, so they're kept but ignored, then make four fresh layers
- *      named water / mudflat / marsh / upland and change YEAR.
- *
- * OUTPUT: Drive/saltpond_gee/training_points_<YEAR>.shp  fields: class, year
- *   Put all of them in data/vector/ — 05_classify.R reads every
- *   training_points*.shp there and combines them.
- ******************************************************************************/
 
 var C = require ('users/clarissajoanlangub/saltponds:01_V2');
 var CONFIG = C.CONFIG;
